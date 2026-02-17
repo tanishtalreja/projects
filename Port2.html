@@ -1,0 +1,187 @@
+
+<html>
+<head>
+<title>Tanish Portfolio</title>
+
+<style>
+body {
+    background-color: #f6d6e6; 
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.5s ease;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+    background-color: #f2b5d4;
+}
+
+header h1 {
+    margin: 0;
+}
+
+header h3 {
+    font-weight: normal;
+    color: #333;
+}
+
+.main {
+    display: flex;
+    padding: 40px;
+    gap: 30px;
+}
+
+.profile-img img {
+    width: 200px;
+    height: 260px;
+    border-radius: 10px;
+}
+
+.description {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.section {
+    background-color: #ffffff;
+    margin: 20px 40px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.section h2 {
+    color: #b03060;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #f2b5d4;
+}
+
+.hobby-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    margin: 15px auto;
+    border-radius: 12px;
+}
+
+button {
+    padding: 8px 15px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #b03060;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Tanish Talreja</h1>
+    <h3>Student | Aspiring Web Developer</h3>
+</header>
+
+<div class="main">
+    <div class="profile.jpg">
+        <img src="prof.jpg" alt="My Image">
+    </div>
+
+    <div class="description">
+        <p id="introText">
+            My name is Tanish Talreja. I was born and brought up in Ulhasnagar.
+            I completed my SSC from Sacred Heart School and HSC from Kalani College.
+            I am passionate about learning web development and creating clean,
+            user-friendly websites.
+        </p>
+
+        <!-- Practical 1: Change Paragraph Text -->
+        <button onclick="changeText()">Click to Change Introduction</button>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Hobbies</h2>
+    <img src="crick.jpg" alt="My Hobbies" class="hobby-img">
+    <p>Cricket</p>
+</div>
+
+<!-- Practical 2 & 3: Dynamic List -->
+<div class="section">
+    <h2>My Skills (Dynamic List)</h2>
+    <ul id="skillList"></ul>
+
+    <button onclick="addItem()">Add Skill</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+</div>
+
+<!-- Practical 4: Background Color Changer -->
+<div class="section">
+    <h2>Change Background Color</h2>
+
+    <button onclick="changeColor('#f6d6e6')">Pink</button>
+    <button onclick="changeColor('#d6f6f0')">Light Blue</button>
+    <button onclick="changeColor('#d6f6d8')">Light Green</button>
+    <button onclick="changeColor('#ffffff')">White</button>
+</div>
+
+<div class="section">
+    <h2>Passion</h2>
+    <p>I am passionate about web development and improving my technical skills.</p>
+</div>
+
+<div class="section">
+    <h2>Past Work</h2>
+    <p>Created basic HTML and CSS projects as part of college curriculum.</p>
+</div>
+
+<div class="section">
+    <h2>Social Life</h2>
+    <p>I enjoy collaborating with friends, participating in college activities, and learning together.</p>
+</div>
+
+<footer>
+    <p>© 2026 Tanish Talreja | Portfolio Website</p>
+</footer>
+
+<!-- JavaScript Section -->
+<script>
+
+// 1. Change paragraph text
+function changeText() {
+    document.getElementById("introText").innerHTML =
+    "Hello! I am Tanish Talreja, an aspiring Web Developer currently learning JavaScript and DOM manipulation.";
+}
+
+// 2. Add list item dynamically
+function addItem() {
+    let ul = document.getElementById("skillList");
+    let li = document.createElement("li");
+    li.textContent = "HTML & CSS Project " + (ul.children.length + 1);
+    ul.appendChild(li);
+}
+
+// 3. Remove last list item
+function removeItem() {
+    let ul = document.getElementById("skillList");
+    if (ul.children.length > 0) {
+        ul.removeChild(ul.lastElementChild);
+    }
+}
+
+// 4. Change background color
+function changeColor(color) {
+    document.body.style.backgroundColor = color;
+}
+
+</script>
+
+</body>
+</html>
